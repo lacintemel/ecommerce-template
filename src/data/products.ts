@@ -194,7 +194,7 @@ export const products: Product[] = [
       { url: 'https://images.unsplash.com/photo-1532372320572-cda25653a26d?w=800&h=1000&fit=crop', alt: 'Walnut coffee table', isDefault: true },
       { url: 'https://images.unsplash.com/photo-1549187774-b4e9b0445b4a?w=800&h=1000&fit=crop', alt: 'Walnut coffee table detail' },
     ],
-    description: 'A sculptural centerpiece crafted from solid American black walnut. The organic form showcases the wood's natural beauty while the hand-rubbed oil finish protects and enhances the grain.',
+    description: "A sculptural centerpiece crafted from solid American black walnut. The organic form showcases the wood's natural beauty while the hand-rubbed oil finish protects and enhances the grain.",
     shortDescription: 'Solid American black walnut with organic form',
     features: [
       'Solid American black walnut',

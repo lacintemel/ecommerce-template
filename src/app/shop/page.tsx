@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { products } from '@/data/products';
 import ShopPageClient from './ShopPageClient';
 
@@ -7,5 +8,9 @@ export const metadata = {
 };
 
 export default function ShopPage() {
-  return <ShopPageClient products={products} />;
+  return (
+    <Suspense>
+      <ShopPageClient products={products} />
+    </Suspense>
+  );
 }
