@@ -40,7 +40,7 @@ export default function Navbar() {
         <>
             <header
                 className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                        ? 'bg-white/95 backdrop-blur-md shadow-[0_1px_0_rgba(0,0,0,0.06)]'
+                        ? 'bg-[#0a0a0a]/80 backdrop-blur-xl border-b border-[var(--color-glass-border)] shadow-[0_4px_30px_rgba(0,0,0,0.1)]'
                         : 'bg-transparent'
                     }`}
             >
@@ -77,9 +77,9 @@ export default function Navbar() {
                         {/* Logo */}
                         <Link
                             href="/"
-                            className="absolute left-1/2 -translate-x-1/2 text-xl sm:text-2xl font-semibold tracking-[0.15em] text-[var(--color-text-primary)] uppercase"
+                            className="absolute left-1/2 -translate-x-1/2 text-xl sm:text-2xl font-bold tracking-[0.2em] text-[var(--color-text-primary)] uppercase bg-clip-text text-transparent bg-gradient-to-r from-white to-[var(--color-text-secondary)]"
                         >
-                            MINIMAL
+                            PREMIUM
                         </Link>
 
                         {/* Right Icons */}
@@ -152,11 +152,11 @@ export default function Navbar() {
                             animate={{ x: 0 }}
                             exit={{ x: '-100%' }}
                             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                            className="fixed top-0 left-0 bottom-0 w-[300px] bg-white z-50 lg:hidden"
+                            className="fixed top-0 left-0 bottom-0 w-[300px] bg-[#0a0a0a]/95 backdrop-blur-2xl border-r border-[var(--color-glass-border)] z-50 lg:hidden"
                         >
-                            <div className="flex items-center justify-between p-6 border-b border-[var(--color-border)]">
-                                <span className="text-lg font-semibold tracking-[0.15em] uppercase">
-                                    MINIMAL
+                            <div className="flex items-center justify-between p-6 border-b border-[var(--color-glass-border)]">
+                                <span className="text-lg font-bold tracking-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-white to-[var(--color-text-secondary)] uppercase">
+                                    PREMIUM
                                 </span>
                                 <button
                                     onClick={() => setIsMobileMenuOpen(false)}
