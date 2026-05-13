@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useCart } from '@/context/CartContext';
+import SearchOverlay from './SearchOverlay';
 
 const navLinks = [
     { href: '/shop', label: 'Shop' },
@@ -15,6 +16,7 @@ const navLinks = [
 export default function Navbar() {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isSearchOpen, setIsSearchOpen] = useState(false);
     const { toggleCart, itemCount } = useCart();
 
     useEffect(() => {
@@ -86,6 +88,7 @@ export default function Navbar() {
                         <div className="flex items-center gap-3 sm:gap-4">
                             {/* Search */}
                             <button
+                                onClick={() => setIsSearchOpen(true)}
                                 className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                                 aria-label="Search"
                             >
@@ -96,7 +99,8 @@ export default function Navbar() {
                             </button>
 
                             {/* Account */}
-                            <button
+                            <Link
+                                href="/account"
                                 className="hidden sm:block p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                                 aria-label="Account"
                             >
@@ -104,7 +108,7 @@ export default function Navbar() {
                                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
                                     <circle cx="12" cy="7" r="4" />
                                 </svg>
-                            </button>
+                            </Link>
 
                             {/* Cart */}
                             <button
@@ -192,6 +196,8 @@ export default function Navbar() {
                     </>
                 )}
             </AnimatePresence>
+
+            <SearchOverlay isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
         </>
     );
 }
