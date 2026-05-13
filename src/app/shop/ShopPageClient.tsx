@@ -14,23 +14,41 @@ interface ShopPageClientProps {
 export default function ShopPageClient({ products }: ShopPageClientProps) {
   const searchParams = useSearchParams();
   const filter = searchParams.get('filter');
+  const searchQuery = searchParams.get('search');
 
   const filteredProducts = useMemo(() => {
-    if (!filter) return products;
+    let result = products;
 
-    switch (filter) {
-      case 'new':
-        return products.filter((p) => p.badge === 'new');
-      case 'sale':
-        return products.filter((p) => p.badge === 'sale' || p.compareAtPrice);
-      case 'bestseller':
-        return products.filter((p) => p.badge === 'bestseller');
-      default:
-        return products;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      result = result.filter(p => 
+        p.name.toLowerCase().includes(q) || 
+        p.category.toLowerCase().includes(q) ||
+        (p.description && p.description.toLowerCase().includes(q))
+      );
     }
-  }, [products, filter]);
+
+    if (filter) {
+      switch (filter) {
+        case 'new':
+          result = result.filter((p) => p.badge === 'new');
+          break;
+        case 'sale':
+          result = result.filter((p) => p.badge === 'sale' || p.compareAtPrice);
+          break;
+        case 'bestseller':
+          result = result.filter((p) => p.badge === 'bestseller');
+          break;
+      }
+    }
+
+    return result;
+  }, [products, filter, searchQuery]);
 
   const pageTitle = useMemo(() => {
+    if (searchQuery) {
+      return `Search results for "${searchQuery}"`;
+    }
     switch (filter) {
       case 'new':
         return 'New Arrivals';
@@ -41,7 +59,7 @@ export default function ShopPageClient({ products }: ShopPageClientProps) {
       default:
         return 'All Products';
     }
-  }, [filter]);
+  }, [filter, searchQuery]);
 
   return (
     <div className="pt-20">
