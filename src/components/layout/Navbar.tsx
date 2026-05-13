@@ -85,7 +85,7 @@ export default function Navbar() {
                         </Link>
 
                         {/* Right Icons */}
-                        <div className="flex items-center gap-3 sm:gap-4">
+                        <div className="flex items-center gap-2 sm:gap-4 relative z-20">
                             {/* Search */}
                             <button
                                 onClick={() => setIsSearchOpen(true)}
@@ -101,7 +101,7 @@ export default function Navbar() {
                             {/* Account */}
                             <Link
                                 href="/account"
-                                className="hidden sm:block p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                                className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
                                 aria-label="Account"
                             >
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
