@@ -3,11 +3,13 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Eye, ShoppingBag } from 'lucide-react';
 import { Product } from '@/types';
 import { useCart } from '@/context/CartContext';
 import Badge from '@/components/ui/Badge';
 import StarRating from '@/components/ui/StarRating';
+import QuickViewModal from './QuickViewModal';
 
 interface ProductCardProps {
   product: Product;
@@ -17,6 +19,7 @@ interface ProductCardProps {
 export default function ProductCard({ product, priority = false }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const [isQuickViewOpen, setIsQuickViewOpen] = useState(false);
   const { addItem } = useCart();
 
   const defaultImage = product.images.find((img) => img.isDefault) || product.images[0];
@@ -82,18 +85,30 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
             </div>
           )}
 
-          {/* Quick Add Button */}
+          {/* Quick Actions overlay */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 10 }}
             transition={{ duration: 0.3 }}
-            className="absolute bottom-4 left-4 right-4 z-10"
+            className="absolute bottom-4 left-4 right-4 z-10 flex gap-2"
           >
             <button
               onClick={handleAddToCart}
-              className="w-full py-3 bg-[var(--color-background)] text-[var(--color-text-primary)] text-sm font-medium transition-colors duration-300 hover:bg-[var(--color-accent)] hover:text-[var(--color-background)]"
+              className="flex-1 flex items-center justify-center gap-2 py-3 bg-black/80 backdrop-blur-md text-white text-sm font-medium transition-colors hover:bg-[var(--color-accent)] rounded-sm"
             >
-              Add to Cart
+              <ShoppingBag className="w-4 h-4" />
+              Add
+            </button>
+            <button
+              onClick={(e) => {
+                e.preventDefault();
+                e.stopPropagation();
+                setIsQuickViewOpen(true);
+              }}
+              className="w-12 flex items-center justify-center py-3 bg-white/80 backdrop-blur-md text-black text-sm font-medium transition-colors hover:bg-white rounded-sm"
+              aria-label="Quick View"
+            >
+              <Eye className="w-4 h-4" />
             </button>
           </motion.div>
 
@@ -161,6 +176,17 @@ export default function ProductCard({ product, priority = false }: ProductCardPr
           </div>
         </div>
       </Link>
+      
+      {/* Quick View Modal */}
+      <AnimatePresence>
+        {isQuickViewOpen && (
+          <QuickViewModal 
+            product={product} 
+            isOpen={isQuickViewOpen} 
+            onClose={() => setIsQuickViewOpen(false)} 
+          />
+        )}
+      </AnimatePresence>
     </motion.article>
   );
 }
