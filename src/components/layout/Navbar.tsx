@@ -69,9 +69,10 @@ export default function Navbar() {
                                 <Link
                                     key={link.href}
                                     href={link.href}
-                                    className="text-[13px] text-[var(--color-text-secondary)] uppercase tracking-[0.08em] hover:text-[var(--color-text-primary)] transition-colors duration-300"
+                                    className="group relative text-[13px] text-[var(--color-text-secondary)] uppercase tracking-[0.08em] hover:text-white transition-colors duration-300 py-2"
                                 >
                                     {link.label}
+                                    <span className="absolute bottom-0 left-0 w-full h-[1px] bg-white transform origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
                                 </Link>
                             ))}
                         </nav>
