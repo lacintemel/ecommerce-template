@@ -1,14 +1,29 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import { useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { ArrowRight, Sparkles } from 'lucide-react';
 
 export default function HeroShop() {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start start", "end start"],
+  });
+
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ["0%", "30%"]);
+  const textY = useTransform(scrollYProgress, [0, 1], ["0%", "50%"]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0]);
+
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section ref={ref} className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       {/* Background Image & Effects */}
-      <div className="absolute inset-0 z-0">
+      <motion.div 
+        style={{ y: backgroundY }}
+        className="absolute inset-0 z-0 origin-top"
+      >
         <Image
           src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=1920&h=1080&fit=crop"
           alt="Premium minimalist interior"
@@ -28,19 +43,22 @@ export default function HeroShop() {
           transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
           className="absolute -top-[20%] -left-[10%] w-[50%] h-[50%] rounded-full bg-[var(--color-accent)] blur-[150px] opacity-30 mix-blend-screen"
         />
-      </div>
+      </motion.div>
 
       {/* Content */}
-      <div className="container-shop relative z-10 py-20">
+      <motion.div 
+        style={{ y: textY, opacity }}
+        className="container-shop relative z-10 py-20"
+      >
         <div className="max-w-2xl">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="inline-flex items-center gap-2 px-3 py-1 mb-6 rounded-full border border-[var(--color-glass-border)] bg-[var(--color-glass)] backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-4 py-2 mb-8 rounded-full border border-white/20 bg-white/5 backdrop-blur-md hover:bg-white/10 transition-colors cursor-default"
           >
-            <span className="w-2 h-2 rounded-full bg-[var(--color-accent)] animate-pulse" />
-            <span className="text-xs text-[var(--color-text-primary)] uppercase tracking-widest font-medium">
+            <Sparkles className="w-4 h-4 text-[var(--color-accent)] animate-pulse" />
+            <span className="text-xs text-white uppercase tracking-widest font-medium">
               New Collection 2026
             </span>
           </motion.div>
@@ -72,23 +90,24 @@ export default function HeroShop() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.7 }}
-            className="flex flex-wrap gap-4"
+            className="flex flex-wrap gap-4 items-center mt-4"
           >
             <Link
               href="/shop"
-              className="btn-primary"
+              className="group flex items-center justify-center gap-2 px-8 py-4 bg-white text-black font-medium tracking-wide uppercase text-sm hover:bg-neutral-200 transition-all duration-300 rounded-sm"
             >
               Explore Collection
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </Link>
             <Link
               href="/shop?filter=new"
-              className="btn-secondary"
+              className="group flex items-center justify-center gap-2 px-8 py-4 bg-transparent text-white border border-white/30 font-medium tracking-wide uppercase text-sm hover:bg-white/10 transition-all duration-300 rounded-sm"
             >
               View New Arrivals
             </Link>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* Scroll Indicator */}
       <motion.div
