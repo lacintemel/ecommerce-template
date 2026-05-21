@@ -23,19 +23,20 @@ const footerLinks = {
 
 export default function Footer() {
     return (
-        <footer className="bg-[#050505] text-white border-t border-[var(--color-glass-border)] relative overflow-hidden">
+        <footer className="bg-black text-white relative overflow-hidden">
             {/* Subtle glow effect */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[80%] h-[1px] bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-30" />
+            <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-[var(--color-accent)] to-transparent opacity-50" />
+            <div className="absolute -bottom-[50%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[var(--color-accent)] opacity-[0.03] blur-[150px] rounded-full pointer-events-none" />
             
             {/* Main Footer */}
             <div className="container-shop py-16 sm:py-20 relative z-10">
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-10 lg:gap-16">
                     {/* Brand Column */}
                     <div className="col-span-2 md:col-span-1">
-                        <Link href="/" className="text-xl font-bold tracking-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-white to-[var(--color-text-secondary)] uppercase">
+                        <Link href="/" className="group inline-flex text-2xl font-bold tracking-[0.2em] bg-clip-text text-transparent bg-gradient-to-r from-white to-[var(--color-text-secondary)] uppercase hover:to-[var(--color-accent)] transition-all duration-500">
                             PREMIUM
                         </Link>
-                        <p className="mt-4 text-sm text-[var(--color-text-secondary)] leading-relaxed max-w-xs font-light">
+                        <p className="mt-6 text-[13px] text-[var(--color-text-secondary)] leading-relaxed max-w-xs font-light">
                             Thoughtfully designed products for modern living. Quality craftsmanship, timeless design, unparalleled aesthetics.
                         </p>
                         {/* Social Icons */}
