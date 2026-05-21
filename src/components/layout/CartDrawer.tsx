@@ -4,6 +4,7 @@ import { useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
+import { ShoppingBag, X, Trash2, ArrowRight } from 'lucide-react';
 import { useCart } from '@/context/CartContext';
 import QuantitySelector from '@/components/ui/QuantitySelector';
 
@@ -50,79 +51,67 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: '100%' }}
             transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--color-background)] shadow-2xl z-[70] flex flex-col"
+            className="fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--color-background)] shadow-2xl z-[70] flex flex-col border-l border-[var(--color-border)]"
           >
             {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-[var(--color-border)]">
-              <h2 className="text-lg font-medium text-[var(--color-text-primary)]">
-                Cart ({itemCount})
+            <div className="flex items-center justify-between px-6 py-6 border-b border-[var(--color-border)] bg-[var(--color-background-subtle)]/50 backdrop-blur-md">
+              <h2 className="text-xl font-semibold text-[var(--color-text-primary)] flex items-center gap-2">
+                <ShoppingBag className="w-5 h-5 text-[var(--color-accent)]" />
+                Your Cart <span className="text-[var(--color-text-muted)] text-sm font-normal bg-[var(--color-background)] py-1 px-2 rounded-full border border-[var(--color-border)] ml-2">{itemCount} items</span>
               </h2>
               <button
                 onClick={() => toggleCart(false)}
-                className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-all hover:rotate-90 duration-300"
                 aria-label="Close cart"
               >
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.5"
-                >
-                  <path d="M18 6L6 18M6 6l12 12" />
-                </svg>
+                <X className="w-6 h-6" />
               </button>
             </div>
 
             {/* Cart Items */}
-            <div className="flex-1 overflow-y-auto px-6 py-4">
+            <div className="flex-1 overflow-y-auto px-6 py-6">
               {items.length === 0 ? (
-                <div className="flex flex-col items-center justify-center h-full text-center">
-                  <svg
-                    width="48"
-                    height="48"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="1"
-                    className="text-[var(--color-border)] mb-4"
-                  >
-                    <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-                    <line x1="3" y1="6" x2="21" y2="6" />
-                    <path d="M16 10a4 4 0 0 1-8 0" />
-                  </svg>
-                  <p className="text-[var(--color-text-muted)] mb-4">Your cart is empty</p>
+                <motion.div 
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  className="flex flex-col items-center justify-center h-full text-center"
+                >
+                  <div className="w-24 h-24 bg-[var(--color-background-subtle)] rounded-full flex items-center justify-center mb-6">
+                    <ShoppingBag className="w-10 h-10 text-[var(--color-text-muted)]" />
+                  </div>
+                  <h3 className="text-xl font-medium text-[var(--color-text-primary)] mb-2">Your cart is empty</h3>
+                  <p className="text-[var(--color-text-muted)] mb-8 max-w-[200px]">Looks like you haven't added anything yet.</p>
                   <button
                     onClick={() => toggleCart(false)}
-                    className="text-sm text-[var(--color-text-primary)] underline underline-offset-4 hover:text-[var(--color-text-secondary)] transition-colors"
+                    className="group flex items-center gap-2 px-6 py-3 bg-[var(--color-text-primary)] text-[var(--color-background)] rounded-sm font-medium hover:bg-[var(--color-accent)] transition-all duration-300"
                   >
-                    Continue Shopping
+                    Start Shopping
+                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                   </button>
-                </div>
+                </motion.div>
               ) : (
                 <ul className="space-y-6">
-                  {items.map((item) => (
+                  {items.map((item, index) => (
                     <motion.li
                       key={`${item.product.id}-${item.variant?.id || 'default'}`}
                       layout
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -20 }}
-                      transition={{ duration: 0.3 }}
-                      className="flex gap-4"
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, scale: 0.9 }}
+                      transition={{ duration: 0.4, delay: index * 0.05, ease: "easeOut" }}
+                      className="flex gap-4 p-4 rounded-xl bg-[var(--color-background-subtle)]/30 hover:bg-[var(--color-background-subtle)] transition-colors border border-transparent hover:border-[var(--color-border)]"
                     >
                       {/* Product Image */}
                       <Link
                         href={`/product/${item.product.slug}`}
                         onClick={() => toggleCart(false)}
-                        className="relative w-24 h-28 flex-shrink-0 bg-[var(--color-background-subtle)] overflow-hidden"
+                        className="relative w-24 h-28 flex-shrink-0 bg-[var(--color-background-subtle)] overflow-hidden rounded-md group"
                       >
                         <Image
                           src={item.product.images[0].url}
                           alt={item.product.images[0].alt}
                           fill
-                          className="object-cover"
+                          className="object-cover transition-transform duration-500 group-hover:scale-110"
                         />
                       </Link>
 
@@ -154,8 +143,9 @@ export default function CartDrawer() {
                           />
                           <button
                             onClick={() => removeItem(item.product.id, item.variant?.id)}
-                            className="text-xs text-[var(--color-text-muted)] hover:text-[var(--color-error)] transition-colors underline underline-offset-2"
+                            className="text-xs flex items-center gap-1 text-[var(--color-text-muted)] hover:text-[var(--color-error)] transition-colors"
                           >
+                            <Trash2 className="w-3.5 h-3.5" />
                             Remove
                           </button>
                         </div>
@@ -168,11 +158,11 @@ export default function CartDrawer() {
 
             {/* Footer */}
             {items.length > 0 && (
-              <div className="border-t border-[var(--color-border)] px-6 py-4 space-y-4">
+              <div className="border-t border-[var(--color-border)] bg-[var(--color-background-subtle)] px-6 py-6 space-y-5">
                 {/* Subtotal */}
                 <div className="flex items-center justify-between">
-                  <span className="text-sm text-[var(--color-text-secondary)]">Subtotal</span>
-                  <span className="text-lg font-medium text-[var(--color-text-primary)]">
+                  <span className="text-sm font-medium text-[var(--color-text-secondary)]">Subtotal</span>
+                  <span className="text-xl font-semibold text-[var(--color-text-primary)]">
                     {formatPrice(subtotal)}
                   </span>
                 </div>
@@ -184,15 +174,16 @@ export default function CartDrawer() {
                 <Link
                   href="/checkout"
                   onClick={() => toggleCart(false)}
-                  className="block w-full py-4 bg-[var(--color-accent)] text-[var(--color-background)] text-center text-sm font-medium hover:bg-[var(--color-accent-hover)] transition-colors"
+                  className="group flex items-center justify-center gap-2 w-full py-4 text-[var(--color-background)] bg-white text-sm font-semibold tracking-wide uppercase hover:bg-neutral-200 transition-colors rounded-sm"
                 >
-                  Checkout
+                  Proceed to Checkout
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </Link>
 
                 {/* Continue Shopping */}
                 <button
                   onClick={() => toggleCart(false)}
-                  className="w-full py-3 text-sm text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)] transition-colors"
+                  className="w-full py-2 text-sm font-medium text-[var(--color-text-muted)] hover:text-white transition-colors"
                 >
                   Continue Shopping
                 </button>
