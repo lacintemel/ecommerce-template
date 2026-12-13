@@ -12,17 +12,7 @@ export default function CheckoutPage() {
   const { items, subtotal, clearCart } = useCart();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const [formData, setFormData] = useState({
-    email: '',
-    firstName: '',
-    lastName: '',
-    address: '',
-    apartment: '',
-    city: '',
-    state: '',
-    zipCode: '',
-    phone: '',
-  });
+  const [error, setError] = useState("");
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-US', {
@@ -36,20 +26,24 @@ export default function CheckoutPage() {
   const tax = subtotal * 0.08;
   const total = subtotal + shipping + tax;
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const handleSubmit = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (isSubmitting || !items.length) return;
     setIsSubmitting(true);
-
-    // Simulate API call
-    await new Promise((resolve) => setTimeout(resolve, 1500));
-
-    clearCart();
-    router.push('/checkout/confirmation');
+    setError("");
+    try {
+      const id = crypto.randomUUID();
+      const lines = items.map(({ product, variant, quantity }) => ({
+        name: variant ? `${product.name} (${variant.value})` : product.name,
+        quantity, amount: (variant?.price ?? product.price) * quantity,
+      }));
+      localStorage.setItem(`demo-receipt:${id}`, JSON.stringify({ lines, subtotal, shipping, tax, total }));
+      clearCart();
+      router.push(`/checkout/confirmation?id=${id}`);
+    } catch {
+      setError("The demo receipt could not be saved. Please enable browser storage and retry.");
+      setIsSubmitting(false);
+    }
   };
 
   if (items.length === 0) {
@@ -92,116 +86,15 @@ export default function CheckoutPage() {
             transition={{ duration: 0.6 }}
           >
             <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Contact */}
-              <div>
-                <h2 className="text-lg font-medium text-[var(--color-text-primary)] mb-4">Contact</h2>
-                <input
-                  type="email"
-                  name="email"
-                  value={formData.email}
-                  onChange={handleInputChange}
-                  placeholder="Email address"
-                  required
-                  className="input"
-                />
-              </div>
-
-              {/* Shipping */}
-              <div>
-                <h2 className="text-lg font-medium text-[var(--color-text-primary)] mb-4">
-                  Shipping Address
-                </h2>
-                <div className="grid grid-cols-2 gap-4">
-                  <input
-                    type="text"
-                    name="firstName"
-                    value={formData.firstName}
-                    onChange={handleInputChange}
-                    placeholder="First name"
-                    required
-                    className="input"
-                  />
-                  <input
-                    type="text"
-                    name="lastName"
-                    value={formData.lastName}
-                    onChange={handleInputChange}
-                    placeholder="Last name"
-                    required
-                    className="input"
-                  />
-                  <input
-                    type="text"
-                    name="address"
-                    value={formData.address}
-                    onChange={handleInputChange}
-                    placeholder="Address"
-                    required
-                    className="input col-span-2"
-                  />
-                  <input
-                    type="text"
-                    name="apartment"
-                    value={formData.apartment}
-                    onChange={handleInputChange}
-                    placeholder="Apartment, suite, etc. (optional)"
-                    className="input col-span-2"
-                  />
-                  <input
-                    type="text"
-                    name="city"
-                    value={formData.city}
-                    onChange={handleInputChange}
-                    placeholder="City"
-                    required
-                    className="input"
-                  />
-                  <input
-                    type="text"
-                    name="state"
-                    value={formData.state}
-                    onChange={handleInputChange}
-                    placeholder="State"
-                    required
-                    className="input"
-                  />
-                  <input
-                    type="text"
-                    name="zipCode"
-                    value={formData.zipCode}
-                    onChange={handleInputChange}
-                    placeholder="ZIP code"
-                    required
-                    className="input"
-                  />
-                  <input
-                    type="tel"
-                    name="phone"
-                    value={formData.phone}
-                    onChange={handleInputChange}
-                    placeholder="Phone"
-                    required
-                    className="input"
-                  />
-                </div>
-              </div>
-
-              {/* Payment Placeholder */}
-              <div>
-                <h2 className="text-lg font-medium text-[var(--color-text-primary)] mb-4">Payment</h2>
-                <div className="border border-[var(--color-border)] p-6 text-center">
-                  <p className="text-sm text-[var(--color-text-muted)]">
-                    Payment integration would go here (Stripe, etc.)
-                  </p>
-                </div>
-              </div>
-
+              <h1 className="text-2xl font-medium">Demo checkout</h1>
+              <p>Create a sample receipt on this device. No payment is taken or shipment arranged.</p>
+              {error && <p role="alert">{error}</p>}
               <button
                 type="submit"
                 disabled={isSubmitting}
                 className="w-full btn-add-cart disabled:opacity-50"
               >
-                {isSubmitting ? 'Processing...' : `Complete Order • ${formatPrice(total)}`}
+                {isSubmitting ? 'Processing...' : `Save demo receipt • ${formatPrice(total)}`}
               </button>
             </form>
           </motion.div>
